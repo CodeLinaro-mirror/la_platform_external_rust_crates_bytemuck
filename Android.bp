@@ -3,13 +3,28 @@
 // because the changes will be overridden on upgrade.
 // Content before the first "rust_*" or "genrule" module is preserved.
 
+package {
+    default_applicable_licenses: ["external_rust_crates_bytemuck_license"],
+}
+
+license {
+    name: "external_rust_crates_bytemuck_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
 rust_test {
     name: "bytemuck_test_tests_array_tests",
     host_supported: true,
     crate_name: "array_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/array_tests.rs"],
+    crate_root: "tests/array_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -20,6 +35,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -31,7 +47,7 @@ rust_test {
     crate_name: "cast_slice_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/cast_slice_tests.rs"],
+    crate_root: "tests/cast_slice_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -42,6 +58,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -53,7 +70,7 @@ rust_test {
     crate_name: "checked_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/checked_tests.rs"],
+    crate_root: "tests/checked_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -64,6 +81,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -75,7 +93,7 @@ rust_test {
     crate_name: "doc_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/doc_tests.rs"],
+    crate_root: "tests/doc_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -86,6 +104,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -97,7 +116,7 @@ rust_test {
     crate_name: "offset_of_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/offset_of_tests.rs"],
+    crate_root: "tests/offset_of_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -108,6 +127,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -119,7 +139,7 @@ rust_test {
     crate_name: "std_tests",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/std_tests.rs"],
+    crate_root: "tests/std_tests.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -130,6 +150,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -141,7 +162,7 @@ rust_test {
     crate_name: "transparent",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["tests/transparent.rs"],
+    crate_root: "tests/transparent.rs",
     test_suites: ["general-tests"],
     auto_gen_config: true,
     test_options: {
@@ -152,6 +173,7 @@ rust_test {
         "bytemuck_derive",
         "derive",
         "extern_crate_alloc",
+        "extern_crate_std",
     ],
     rustlibs: ["libbytemuck"],
     proc_macros: ["libbytemuck_derive"],
@@ -163,7 +185,7 @@ rust_library {
     crate_name: "bytemuck",
     cargo_env_compat: true,
     cargo_pkg_version: "1.14.1",
-    srcs: ["src/lib.rs"],
+    crate_root: "src/lib.rs",
     edition: "2018",
     features: [
         "bytemuck_derive",
