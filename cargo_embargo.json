@@ -1,6 +1,8 @@
 {
   "features": [
-    "derive"
+    "derive",
+    "extern_crate_alloc",
+    "extern_crate_std"
   ],
   "tests": true
 }
